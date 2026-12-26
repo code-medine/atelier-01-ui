@@ -387,15 +387,15 @@ try{
  const showFallback=()=>{
   if(fallbackShown)return;
   fallbackShown=true;
-  try{m.remove();}catch(e){}
+  try{m.off();m.remove();}catch(e){}
   mapEl.innerHTML='<div class="map-fallback"><div class="dot"></div><strong>ATELIER / 01</strong><span>Maraş Center Hafiziye, Kazım Karabekir Blv. No: 144 · 38.4946, 43.3832</span></div>';
  };
  const layer=L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:"&copy; OpenStreetMap &copy; CARTO"}).addTo(m);
  layer.on("tileerror",()=>{
   tileErrors+=1;
-  if(tileErrors>=4)showFallback();
+  if(tileErrors>=6)showFallback();
  });
- setTimeout(()=>{if(document.querySelectorAll("#map .leaflet-tile-loaded").length===0)showFallback();},4500);
+ setTimeout(()=>{if(!fallbackShown&&document.querySelectorAll("#map .leaflet-tile-loaded").length===0)showFallback();},8000);
  L.marker([38.4946,43.3832],{icon:L.divIcon({className:"",html:'<div class="pin"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(m).bindPopup("ATELIER / 01<br>Kazım Karabekir Blv. No: 144");
 }catch(e){}
 const ic={
