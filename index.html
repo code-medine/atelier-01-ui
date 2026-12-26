@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="tr">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATELIER / 01 — Saçta ve Güzellikte Kişisel Mimari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+  <style>
+:root{--bg:#23272D;--bg2:#2D3239;--line:#5D6671;--steel:#C6CCD4;--silver:#EEF0F3;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--silver);font:400 17px/1.7 Montserrat,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.eyebrow{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--steel);font-weight:600}
+h1,h2,h3{font-family:'Playfair Display',serif;color:var(--white);font-weight:900;line-height:.98;letter-spacing:-.02em}
+h2{font-size:clamp(36px,5vw,64px)}
+section{padding:110px 0;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border:1px solid var(--white);font:600 12px Montserrat;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;background:transparent;color:var(--white);transition:background .2s,color .2s}
+.btn:hover,.btn.solid{background:var(--white);color:var(--bg)}
+.btn.solid:hover{background:transparent;color:var(--white)}
+.btn.ghost{border-color:var(--steel);color:var(--silver)}
+.btn.ghost:hover{border-color:var(--white)}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(30,33,38,.96);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{font-weight:700;letter-spacing:.3em;font-size:14px;color:var(--white)}
+.logo span{color:var(--steel)}
+nav ul{display:flex;gap:34px;list-style:none}
+nav a{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--silver)}
+nav a:hover{color:var(--white)}
+.nav .btn{padding:11px 20px}
+/* hero */
+.hero{padding:56px 0 90px;border:0;background:radial-gradient(ellipse 60% 50% at 50% 70%,#3A4048 0%,rgba(35,39,45,0) 70%),var(--bg);overflow:hidden}
+.hero-top{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:34px}
+.mast{font-size:clamp(52px,10.6vw,168px);text-transform:uppercase;line-height:.9;letter-spacing:-.035em}
+.mast em{font-style:italic;color:#D5D9DF;font-weight:700}
+.hero-grid{display:grid;grid-template-columns:1fr minmax(0,460px) 1fr;gap:32px;align-items:end;margin-top:48px}
+.hero-grid .side{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.hero-grid .side.r{align-items:flex-end;text-align:right}
+.side p{font-size:16px;max-width:260px;color:var(--steel)}
+.frame{position:relative;padding:14px;border:1px solid var(--line)}
+.slides{position:relative;aspect-ratio:4/5;overflow:hidden}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.55) contrast(1.05) brightness(1.2);opacity:0;transition:opacity 1.4s ease;transform:scale(1.04)}
+.slides img.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.14)}}
+.marq{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:20px 0;white-space:nowrap}
+.marq div{display:inline-block;animation:mq 38s linear infinite;font:italic 700 26px 'Playfair Display',serif;color:var(--silver)}
+.marq span{margin:0 28px;color:var(--steel)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.marq div,.slides img.on{animation:none}}
+.frame .tag{position:absolute;left:28px;bottom:28px;background:var(--bg);padding:8px 14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--white)}
+/* tabs */
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px;flex-wrap:wrap}
+.head p{max-width:420px;color:var(--steel)}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{background:none;border:0;color:var(--steel);font:600 13px Montserrat;letter-spacing:.18em;text-transform:uppercase;padding:18px 26px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tab:hover{color:var(--white)}
+.tab[aria-selected=true]{color:var(--white);border-color:var(--white)}
+.panel{display:none;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-top:0}
+.panel.on{display:grid}
+.card{background:var(--bg2);transition:background .3s;padding:36px 30px;display:flex;flex-direction:column;gap:16px;min-height:300px}
+.card:hover{background:#363C44}
+.card svg{width:34px;height:34px;stroke:var(--silver);fill:none;stroke-width:1.1}
+.card h3{font-size:26px;letter-spacing:-.01em}
+.card p{font-size:15.5px;color:var(--steel);flex:1}
+.price{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--silver);border-top:1px solid var(--line);padding-top:14px}
+/* gallery */
+.gal{background:#2A2F35}
+.gal-grid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:24px}
+figure{position:relative;overflow:hidden;border:1px solid var(--line)}
+figure img{width:100%;height:100%;object-fit:cover;filter:saturate(.5) contrast(1.05) brightness(1.15);transition:transform 1.2s ease,filter .6s ease}
+figure:hover img{transform:scale(1.07);filter:saturate(1) brightness(1.1)}
+figure.a{grid-row:span 2;min-height:640px}
+figure.b,figure.c{min-height:308px}
+figcaption{position:absolute;left:0;bottom:0;background:var(--bg);padding:14px 20px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--white);border-top:1px solid var(--line);border-right:1px solid var(--line)}
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.team article{background:var(--bg);padding:32px 26px;display:flex;flex-direction:column;gap:12px}
+.mono{width:64px;height:64px;border:1px solid var(--steel);display:grid;place-items:center;font:900 22px 'Playfair Display';color:var(--white)}
+.team h3{font-size:22px}
+.role{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--steel)}
+.team p{font-size:15.5px}
+.rating{display:flex;align-items:baseline;gap:18px;margin:56px 0 24px}
+.rating b{font:900 88px/1 'Playfair Display';color:var(--white)}
+.rating span{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+blockquote{border-top:1px solid var(--white);padding-top:20px;font:italic 700 20px/1.4 'Playfair Display';color:var(--white)}
+blockquote cite{display:block;margin-top:14px;font:600 12px Montserrat;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);font-style:normal}
+/* faq */
+.faq{background:#2A2F35}
+.faq-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:64px}
+details{border-top:1px solid var(--line);padding:24px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;color:var(--white);font-weight:600;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--steel)}
+details[open] summary::after{content:"−";color:var(--white)}
+details p{margin-top:14px;color:var(--silver);max-width:600px;font-size:16px}
+/* booking */
+.book{display:grid;grid-template-columns:1.6fr 1fr;gap:56px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+label{display:flex;flex-direction:column;gap:8px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--silver);font-weight:600}
+label.full,.actions,.result{grid-column:1/-1}
+input,select,textarea{background:var(--bg2);border:1px solid var(--line);color:var(--white);padding:14px;font:400 15px Montserrat;border-radius:0;width:100%;color-scheme:dark}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--white);border-color:var(--white)}
+textarea{min-height:100px;resize:vertical}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.result{border:1px dashed var(--steel);padding:18px;font-size:14px;color:var(--white);display:none}
+.result.on{display:block}
+.result b{font:700 22px 'Playfair Display';letter-spacing:.1em}
+.err{color:#ff9d9d;font-size:13px;grid-column:1/-1;min-height:18px}
+.links{display:flex;flex-direction:column;border:1px solid var(--line)}
+.links a{display:flex;justify-content:space-between;align-items:center;padding:26px 24px;border-bottom:1px solid var(--line);color:var(--white);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.links a:last-child{border:0}
+.links a:hover{background:var(--bg2)}
+.links small{display:block;color:var(--steel);letter-spacing:.02em;text-transform:none;font-weight:400;margin-top:3px;font-size:13.5px}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--steel);text-align:center}
+@media(max-width:980px){
+nav ul{display:none}
+.hero-grid{grid-template-columns:1fr}.hero-grid .side.r{align-items:flex-start;text-align:left;order:3}
+.panel{grid-template-columns:1fr 1fr}
+.gal-grid{grid-template-columns:1fr}figure.a{grid-row:auto;min-height:420px}
+.team{grid-template-columns:1fr 1fr}.quotes{grid-template-columns:1fr}
+.faq-wrap,.book{grid-template-columns:1fr;gap:40px}}
+@media(max-width:600px){
+.wrap{padding:0 20px}section{padding:72px 0}
+.nav .btn{padding:10px 14px;font-size:11px;letter-spacing:.1em}
+.panel,.team,form{grid-template-columns:1fr}
+.hero-top{flex-direction:column;gap:6px}
+.rating b{font-size:64px}.rating{flex-wrap:wrap;gap:6px 14px}}
+.loc{display:grid;grid-template-columns:1fr 1.6fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:72px}
+.loc>div{background:var(--bg)}
+.loc .info{padding:40px 34px;display:flex;flex-direction:column;gap:18px;background:var(--bg2)}
+.loc h3{font-size:30px}
+.loc dl{display:grid;gap:14px;font-size:15.5px}
+.loc dt{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);font-weight:600}
+.loc dd{color:var(--white)}
+#map{height:420px;width:100%;background:var(--bg2);position:relative;overflow:hidden}
+#map .leaflet-tile{filter:grayscale(1) contrast(1.05) brightness(.95)}
+.leaflet-container{font-family:Montserrat,sans-serif;background:#1c2026}
+.pin{width:18px;height:18px;background:#fff;border:3px solid #0C0D0F;box-shadow:0 0 0 1px #fff,0 0 0 8px rgba(255,255,255,.2);border-radius:50%}
+.map-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:28px;text-align:center;background:linear-gradient(135deg,#20242a 0%,#2b3038 100%),repeating-linear-gradient(0deg,rgba(198,204,212,.06) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(198,204,212,.06) 0 1px,transparent 1px 44px);background-blend-mode:normal}
+.map-fallback .dot{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid #16191e;box-shadow:0 0 0 10px rgba(255,255,255,.14)}
+.map-fallback strong{font-family:'Playfair Display',serif;font-size:26px;color:#fff}
+.map-fallback span{font-size:13px;letter-spacing:.12em;color:var(--steel);max-width:340px}
+@media(max-width:980px){.loc{grid-template-columns:1fr}#map{height:320px}}
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+ </head>
+ <body>
+  <header>
+   <div class="wrap nav">
+    <a class="logo" href="#top">ATELIER <span>/ 01</span></a>
+    <nav>
+     <ul>
+      <li><a href="#hizmetler">Hizmetler</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#ekip">Ekip</a></li>
+      <li><a href="#sss">SSS</a></li>
+      <li><a href="#randevu">Randevu</a></li>
+     </ul>
+    </nav>
+    <a class="btn solid" href="#randevu">Randevu Al</a>
+   </div>
+  </header>
+  <main id="top">
+   <section class="hero">
+    <div class="wrap">
+     <div class="hero-top eyebrow">
+      <span>NO. 01 · EDİTORYAL VİTRİN</span><span>Saç · Makyaj · Gelin · Bakım</span>
+     </div>
+     <h1 class="mast">Saçta ve Güzellikte <em>Kişisel</em> Mimari</h1>
+     <div class="hero-grid">
+      <div class="side">
+       <p>Her yüz, her doku ve her hikâye için ölçülü, sade ve size özel bir tasarım süreci.</p>
+       <a class="btn solid" href="#randevu">Ön Görüşme Planla</a>
+      </div>
+      <div class="frame">
+       <div class="slides">
+        <img class="on" src="https://images.pexels.com/photos/28863299/pexels-photo-28863299.jpeg" alt="Stüdyo ışığında koyu giyimli bir kadının dramatik portresi"><img src="https://images.pexels.com/photos/12950671/pexels-photo-12950671.jpeg" alt="Geriye bakan bir kadının stüdyo portresi"><img src="https://images.pexels.com/photos/3993468/pexels-photo-3993468.jpeg" alt="Salonda müşterisiyle ilgilenen kuaför">
+       </div>
+       <span class="tag">Ayna Odak Karesi</span>
+      </div>
+      <div class="side r">
+       <p>Stüdyo ışığında, ayna karşısında; sonuç değil süreç de tasarlanır.</p>
+       <a class="btn" href="#hizmetler">Kategorileri Gör</a>
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="marq" aria-hidden="true">
+    <div id="mq"></div>
+   </div>
+   <section id="hizmetler">
+    <div class="wrap">
+     <div class="head">
+      <div>
+       <p class="eyebrow">01 — Hizmetler</p>
+       <h2 style="margin-top:14px">Sekmeli Hizmet Mimarisi</h2>
+      </div>
+      <p>Bir kategori seçin; her hizmet önce konuşulur, sonra planlanır ve fiyatlandırılır.</p>
+     </div>
+     <div class="tabs" role="tablist" id="tabs"></div>
+     <div id="panels"></div>
+    </div>
+   </section>
+   <section id="galeri" class="gal">
+    <div class="wrap">
+     <div class="head">
+      <div>
+       <p class="eyebrow">02 — Galeri</p>
+       <h2 style="margin-top:14px">Seçili Kareler</h2>
+      </div>
+      <p>Stüdyodan üç editoryal kare: keskin kesim, hassas fırça, sahne ışığı.</p>
+     </div>
+     <div class="gal-grid">
+      <figure class="a">
+       <img loading="lazy" src="https://images.pexels.com/photos/3993462/pexels-photo-3993462.jpeg" alt="Islak saçı makasla kesen kuaförün yakın çekimi">
+       <figcaption>I — Saç Kesim Makası</figcaption>
+      </figure>
+      <figure class="b">
+       <img loading="lazy" src="https://images.pexels.com/photos/6148/brush-makeup-make-up-brushes.jpg" alt="Koyu zeminde düzenlenmiş makyaj fırçaları">
+       <figcaption>II — Makyaj Fırçaları</figcaption>
+      </figure>
+      <figure class="c">
+       <img loading="lazy" src="https://images.pexels.com/photos/12950671/pexels-photo-12950671.jpeg" alt="Koyu stüdyoda geriye bakan bir kadının portresi">
+       <figcaption>III — Stüdyo Saç Tasarımı</figcaption>
+      </figure>
+     </div>
+    </div>
+   </section>
+   <section id="ekip">
+    <div class="wrap">
+     <div class="head">
+      <div>
+       <p class="eyebrow">03 — Kadro ve Misafir Notları</p>
+       <h2 style="margin-top:14px">Ellerin Arkasındaki İsimler</h2>
+      </div>
+      <p>Her uzman kendi alanında çalışır; danışmanlık ise hep birlikte yapılır.</p>
+     </div>
+     <div class="team">
+      <article>
+       <div class="mono">DK</div>
+       <h3>Defne Kara</h3>
+       <span class="role">Kreatif Direktör · Saç Kesim</span>
+       <p>Yüz hatlarına göre ölçülü, bakımı kolay kesimler tasarlar.</p>
+      </article>
+      <article>
+       <div class="mono">EA</div>
+       <h3>Efe Aksoy</h3>
+       <span class="role">Renk Uzmanı</span>
+       <p>Doğal tonları koruyan, ışığı yakalayan renk geçişleri uygular.</p>
+      </article>
+      <article>
+       <div class="mono">SY</div>
+       <h3>Selin Yıldız</h3>
+       <span class="role">Makyaj ve Gelin Sanatçısı</span>
+       <p>Gün boyu kalıcı, ten dokusunu öne çıkaran sade makyajlar yapar.</p>
+      </article>
+      <article>
+       <div class="mono">BT</div>
+       <h3>Buse Tekin</h3>
+       <span class="role">Bakım ve Tırnak Uzmanı</span>
+       <p>Saç ve tırnak sağlığını koruyan bakım ritüelleri hazırlar.</p>
+      </article>
+     </div>
+     <div class="rating">
+      <b>4.9/5</b><span>Misafir memnuniyeti · Ortalama puan</span>
+     </div>
+     <div class="quotes">
+      <blockquote>
+       “Ne istediğimi anlatmama gerek kalmadı; danışmanlıkta zaten çözdük.”<cite>Elif K. · Saç Kesim</cite>
+      </blockquote>
+      <blockquote>
+       “Gelin saçım ve makyajım gün sonunda bile ilk andaki gibiydi.”<cite>Zeynep A. · Gelin</cite>
+      </blockquote>
+      <blockquote>
+       “Rengim hem doğal hem iddialı. Sessiz ama çok net bir lüks.”<cite>Merve T. · Renklendirme</cite>
+      </blockquote>
+     </div>
+    </div>
+   </section>
+   <section id="sss" class="faq">
+    <div class="wrap faq-wrap">
+     <div>
+      <p class="eyebrow">04 — SSS</p>
+      <h2 style="margin-top:14px">Sık Sorulan Sorular</h2>
+      <p style="margin-top:20px;color:var(--steel)">Aradığınızı bulamadınız mı? Formdan not bırakın, size dönelim.</p>
+     </div>
+     <div>
+      <details open>
+       <summary>Fiyatlandırma nasıl yapılıyor?</summary>
+       <p>Fiyat, ön görüşmedeki danışmanlıktan sonra saç uzunluğu, yoğunluk ve işlem süresine göre netleştirilir. Sürpriz ücret olmaz.</p>
+      </details>
+      <details>
+       <summary>Ön görüşme ne kadar sürer?</summary>
+       <p>Yaklaşık 20 dakikadır. Beklentilerinizi, saç ve cilt analizinizi birlikte değerlendiririz.</p>
+      </details>
+      <details>
+       <summary>Randevumu değiştirebilir miyim?</summary>
+       <p>Randevunuzdan en az 24 saat önce haber vermeniz yeterlidir; yeni bir zaman birlikte planlanır.</p>
+      </details>
+      <details>
+       <summary>Gelin paketleri için önceden deneme yapılıyor mu?</summary>
+       <p>Evet. Düğünden önce saç ve makyaj denemesi yapılır, tüm detaylar o gün netleşir.</p>
+      </details>
+      <details>
+       <summary>Kendi ürünlerimi getirebilir miyim?</summary>
+       <p>Elbette. Ürünlerinizi inceleyip uygunsa kullanırız; gerekirse alternatif öneririz.</p>
+      </details>
+     </div>
+    </div>
+   </section>
+   <section id="randevu">
+    <div class="wrap">
+     <div class="head">
+      <div>
+       <p class="eyebrow">05 — Randevu ve Bağlantılar</p>
+       <h2 style="margin-top:14px">Randevunuzu Planlayın</h2>
+      </div>
+      <p>Formu doldurun; talep kodunuzu oluşturun ve WhatsApp ile bize iletin.</p>
+     </div>
+     <div class="book">
+      <form id="f" novalidate>
+       <label>Ad Soyad<input name="ad" autocomplete="name" required></label>
+       <label>Telefon<input name="tel" type="tel" autocomplete="tel" placeholder="05XX XXX XX XX" required></label>
+       <label>Hizmet<select name="hizmet" required><option value="">Seçiniz</option><option>Saç Kesim</option><option>Makyaj</option><option>Renklendirme</option><option>Bakım</option><option>Gelin</option><option>Tırnak</option></select></label>
+       <label>Uzman<select name="uzman"><option>Fark etmez</option><option>Defne Kara</option><option>Efe Aksoy</option><option>Selin Yıldız</option><option>Buse Tekin</option></select></label>
+       <label>Tarih<input name="tarih" type="date" required></label>
+       <label>Saat<select name="saat" required><option value="">Seçiniz</option><option>10:00</option><option>11:30</option><option>13:00</option><option>14:30</option><option>16:00</option><option>17:30</option></select></label>
+       <label class="full">Not<textarea name="not" placeholder="Referans, alerji ya da özel isteğiniz"></textarea></label>
+       <div class="err" id="err" role="alert"></div>
+       <div class="actions">
+        <button type="button" class="btn solid" id="kod">Talep Kodu Oluştur</button>
+        <button type="button" class="btn" id="wa">WhatsApp'a Gönder</button>
+       </div>
+       <div class="result" id="res" aria-live="polite"></div>
+      </form>
+      <div class="links">
+       <a href="https://instagram.com" target="_blank" rel="noopener"><span>Instagram<small>@atelier.01</small></span><span>↗</span></a>
+       <a href="https://wa.me/905323127773" target="_blank" rel="noopener"><span>WhatsApp<small>+90 532 312 77 73</small></span><span>↗</span></a>
+       <a href="https://tiktok.com" target="_blank" rel="noopener"><span>TikTok<small>Perde arkası kayıtları</small></span><span>↗</span></a>
+       <a href="https://www.google.com/maps/search/?api=1&amp;query=Maraş+Center+Hafiziye+Kazım+Karabekir+Blv.+144+Van" target="_blank" rel="noopener"><span>Konum<small>Kazım Karabekir Blv. No: 144, Van</small></span><span>↗</span></a>
+      </div>
+     </div>
+     <div class="loc">
+      <div class="info">
+       <p class="eyebrow">Konum</p>
+       <h3>Stüdyoya Uğrayın</h3>
+       <dl>
+        <div>
+         <dt>Adres</dt>
+         <dd>Maraş Center Hafiziye, Kazım Karabekir Blv. No: 144, Van Merkez / Van</dd>
+        </div>
+        <div>
+         <dt>Telefon</dt>
+         <dd>+90 532 312 77 73</dd>
+        </div>
+        <div>
+         <dt>Çalışma Saatleri</dt>
+         <dd>Pazartesi – Cumartesi · 10:00 – 19:00</dd>
+        </div>
+       </dl>
+       <a class="btn solid" style="align-self:flex-start" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Maraş+Center+Hafiziye+Kazım+Karabekir+Blv.+144+Van">Yol Tarifi Al</a>
+      </div>
+      <div>
+       <div id="map" role="img" aria-label="Stüdyonun Van'daki konumunu gösteren harita"></div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer>Concept UI/UX · Studio</footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script>
+try{
+ const mapEl=document.getElementById("map");
+ const m=L.map("map",{scrollWheelZoom:false}).setView([38.4946,43.3832],15);
+ m.attributionControl.setPrefix(false);
+ let tileErrors=0,fallbackShown=false;
+ const showFallback=()=>{
+  if(fallbackShown)return;
+  fallbackShown=true;
+  try{m.remove();}catch(e){}
+  mapEl.innerHTML='<div class="map-fallback"><div class="dot"></div><strong>ATELIER / 01</strong><span>Maraş Center Hafiziye, Kazım Karabekir Blv. No: 144 · 38.4946, 43.3832</span></div>';
+ };
+ const layer=L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:"&copy; OpenStreetMap &copy; CARTO"}).addTo(m);
+ layer.on("tileerror",()=>{
+  tileErrors+=1;
+  if(tileErrors>=4)showFallback();
+ });
+ setTimeout(()=>{if(document.querySelectorAll("#map .leaflet-tile-loaded").length===0)showFallback();},4500);
+ L.marker([38.4946,43.3832],{icon:L.divIcon({className:"",html:'<div class="pin"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(m).bindPopup("ATELIER / 01<br>Kazım Karabekir Blv. No: 144");
+}catch(e){}
+const ic={
+cut:'<circle cx="7" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><path d="M9.5 8.5 21 19M9.5 15.5 21 5"/>',
+mk:'<path d="M5 21 13 11l3 3-8 7zM13 11l5-8 3 3-5 8"/>',
+col:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',
+care:'<path d="M12 21c-5-4-8-7-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 4-3 7-8 11z"/>',
+brd:'<path d="m4 8 4-4h8l4 4-8 13z"/><path d="M4 8h16"/>',
+nail:'<path d="M8 21v-9a4 4 0 0 1 8 0v9z"/><path d="M8 14h8"/>'};
+const D=[
+["Saç Kesim","cut",[["Kişisel Kesim","Yüz hatlarınıza ve yaşam tarzınıza göre şekillenen imza kesim."],["Röfle ve Form","Hacim ve hareketi dengeleyen, katlı ve dokulu çalışmalar."],["Fön ve Şekillendirme","Günlük ya da özel gün için kalıcı, sağlıklı bitişler."]]],
+["Makyaj","mk",[["Günlük Makyaj","Ten dokusunu öne çıkaran, hafif ve doğal bir görünüm."],["Davet ve Sahne","Işığa ve kameraya uygun, kalıcı ve net bir makyaj."],["Editoryal Makyaj","Fotoğraf çekimleri için grafik ve cesur yüz tasarımı."]]],
+["Renklendirme","col",[["Balyaj ve Ombre","Doğal geçişlerle ışığı yakalayan renk dokunuşları."],["Kök Boya","Büyüyen köklerde ton uyumunu koruyan hassas uygulama."],["Ton Dönüşümü","Saç sağlığını gözeterek aşamalı renk değişimi."]]],
+["Bakım","care",[["Keratin ve Onarım","Yıpranmış saçlara parlaklık ve esneklik kazandırır."],["Kafa Derisi Ritüeli","Rahatlatan masaj ve dengeleyici kafa derisi bakımı."],["Nem Terapisi","Kuru telleri derinlemesine besleyen yoğun bakım."]]],
+["Gelin","brd",[["Gelin Saçı","Gün boyu dağılmayan, kıyafetinizle uyumlu tasarım."],["Gelin Makyajı","Denemeyle netleşen, fotoğrafta zarif duran makyaj."],["Gelin Paketi","Saç, makyaj ve tırnak için tek planlı bir takvim."]]],
+["Tırnak","nail",[["Manikür","Temiz, sade ve bakımlı tırnaklar için ince işçilik."],["Kalıcı Oje","Uzun süre parlak kalan, tırnağa zarar vermeyen uygulama."],["Nail Art","Minimal ya da grafik, kişiye özel tırnak tasarımı."]]]];
+const tabs=document.getElementById('tabs'),panels=document.getElementById('panels');
+D.forEach((c,i)=>{
+ const b=document.createElement('button');b.className='tab';b.role='tab';b.textContent=c[0];b.setAttribute('aria-selected',i==0);b.onclick=()=>sel(i);tabs.appendChild(b);
+ const p=document.createElement('div');p.className='panel'+(i==0?' on':'');p.role='tabpanel';
+ p.innerHTML=c[2].map(x=>`<div class="card"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">${ic[c[1]]}</svg><h3>${x[0]}</h3><p>${x[1]}</p><div class="price">Danışmanlık Sonrası Fiyatlandırma</div></div>`).join('');
+ panels.appendChild(p)});
+function sel(i){[...tabs.children].forEach((t,j)=>t.setAttribute('aria-selected',i==j));[...panels.children].forEach((p,j)=>p.classList.toggle('on',i==j))}
+const f=document.getElementById('f'),res=document.getElementById('res'),err=document.getElementById('err');
+function data(){return Object.fromEntries(new FormData(f))}
+function ok(d){
+ if(!d.ad.trim()||!d.tel.trim()||!d.hizmet||!d.tarih||!d.saat){err.textContent='Lütfen ad soyad, telefon, hizmet, tarih ve saat alanlarını doldurun.';return false}
+ if(d.tel.replace(/\D/g,'').length<10){err.textContent='Lütfen geçerli bir telefon numarası girin.';return false}
+ err.textContent='';return true}
+function code(d){let h=0;const s=d.ad+d.tel+d.hizmet+d.tarih+d.saat;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;
+ return 'AT01-'+d.tarih.replace(/-/g,'').slice(2)+'-'+h.toString(36).toUpperCase().slice(0,4).padStart(4,'0')}
+function tr(d){const [y,m,g]=d.tarih.split('-');return `${g}.${m}.${y}`}
+let last='';
+document.getElementById('kod').onclick=()=>{const d=data();if(!ok(d))return;last=code(d);
+ res.innerHTML=`Talep kodunuz: <b>${last}</b><br>Şimdi “WhatsApp'a Gönder” ile talebinizi bize iletebilirsiniz.`;res.classList.add('on')};
+document.getElementById('wa').onclick=()=>{const d=data();if(!ok(d))return;last=code(d);
+ const t=`Merhaba, randevu talebi bırakmak istiyorum.\nTalep Kodu: ${last}\nAd Soyad: ${d.ad}\nTelefon: ${d.tel}\nHizmet: ${d.hizmet}\nUzman: ${d.uzman}\nTarih: ${tr(d)}\nSaat: ${d.saat}\nNot: ${d.not||'-'}`;
+ res.innerHTML=`Talep kodunuz: <b>${last}</b><br>WhatsApp yeni sekmede açılıyor.`;res.classList.add('on');
+ window.open('https://wa.me/905323127773?text='+encodeURIComponent(t),'_blank','noopener')};
+f.tarih.min=new Date().toISOString().slice(0,10);
+
+const mq=document.getElementById('mq');const w=['Saç Kesim','Makyaj','Renklendirme','Bakım','Gelin','Tırnak'];mq.innerHTML=w.map(x=>x+'<span>&#10022;</span>').join('').repeat(6);
+const sl=[...document.querySelectorAll('.slides img')];let k=0;setInterval(()=>{sl[k].classList.remove('on');k=(k+1)%sl.length;sl[k].classList.add('on')},5200);
+document.querySelectorAll('.card,.team article,blockquote,figure,details,.loc,.links,form,.head,.rating').forEach(e=>e.classList.add('rv'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+  </script>
+ </body>
+</html>
